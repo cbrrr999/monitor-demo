@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head><script src="live.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-PC Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="brand"><i data-lucide="monitor"></i>
+            <div>
+                <h1>Multi-PC Monitor</h1>
+                <p>多機電腦監控平台</p>
+            </div>
+        </div>
+        <div class="header-info"><span id="system-status">● 模擬模式｜尚未連接後端</span><span class="clock"><i
+                    data-lucide="calendar-days"></i><span id="datetime"></span></span></div>
+    </header>
+    <div class="layout">
+        <aside class="sidebar">
+            <p class="workspace">WORKSPACE</p><a class="nav-item active" href="index.html#overview"><i
+                    data-lucide="house"></i>
+                <div><strong>System Overview</strong><small>系統總覽</small></div>
+            </a><a class="nav-item " href="index.html#devices"><i data-lucide="monitor"></i>
+                <div><strong>Device Monitor</strong><small>設備監控</small></div>
+            </a><a class="nav-item " href="dashboard.html"><i data-lucide="chart-no-axes-column"></i>
+                <div><strong>Visualization Dashboard</strong><small>視覺化儀表板</small></div>
+            </a>
+            <div class="sidebar-decoration"></div>
+        </aside>
+        <main class="main-content">
+            <section id="overview">
+                <div class="section-title"><i data-lucide="layout-dashboard"></i>
+                    <div>
+                        <h2>System Overview</h2>
+                        <p>系統總覽</p>
+                    </div>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-card total"><i data-lucide="layers"></i>
+                        <div class="summary-label">
+                            <h3>Total Devices</h3>
+                            <p>設備總數</p>
+                        </div><strong id="total-count">--</strong>
+                    </div>
+                    <div class="summary-card online"><i data-lucide="activity"></i>
+                        <div class="summary-label">
+                            <h3>Online</h3>
+                            <p>在線設備</p>
+                        </div><strong id="online-count">--</strong>
+                    </div>
+                    <div class="summary-card offline"><i data-lucide="monitor-off"></i>
+                        <div class="summary-label">
+                            <h3>Offline</h3>
+                            <p>離線設備</p>
+                        </div><strong id="offline-count">--</strong>
+                    </div>
+                </div>
+            </section>
+            <section id="devices">
+                <div class="section-title"><i data-lucide="monitor"></i>
+                    <div>
+                        <h2>Device Monitor</h2>
+                        <p>設備監控</p>
+                    </div>
+                </div>
+                <div class="device-grid" id="device-list">
+                    <div class="device-card unknown" data-pc="node067"><i data-lucide="monitor"></i>
+                        <div>
+                            <h3>node067</h3>
+                            <p>● 等待資料</p>
+                        </div>
+                    </div>
+                    <div class="device-card unknown" data-pc="yin"><i data-lucide="monitor"></i>
+                        <div>
+                            <h3>yin</h3>
+                            <p>● 等待資料</p>
+                        </div>
+                    </div>
+                    <div class="device-card unknown" data-pc="yuuu"><i data-lucide="monitor"></i>
+                        <div>
+                            <h3>yuuu</h3>
+                            <p>● 等待資料</p>
+                        </div>
+                    </div>
+                    <div class="device-card unknown" data-pc="node651"><i data-lucide="monitor"></i>
+                        <div>
+                            <h3>node651</h3>
+                            <p>● 等待資料</p>
+                        </div>
+                    </div>
+                    <div class="device-card unknown" data-pc="han"><i data-lucide="monitor"></i>
+                        <div>
+                            <h3>han</h3>
+                            <p>● 等待資料</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="note">目前為模擬設備狀態；最後資料更新時間：<span id="last-data-update">尚未更新</span>。</p>
+            </section>
+        </main>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="data_validator.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

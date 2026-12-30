@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head><script src="live.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualization Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="brand">
+            <i data-lucide="monitor"></i>
+            <div>
+                <h1>Multi-PC Monitor</h1>
+                <p>多機電腦監控平台</p>
+            </div>
+        </div>
+        <div class="header-info"><span id="system-status">● 模擬模式｜尚未連接後端</span><span class="clock"><i
+                    data-lucide="calendar-days"></i><span id="datetime"></span></span></div>
+    </header>
+    <div class="layout">
+        <aside class="sidebar">
+            <p class="workspace">WORKSPACE</p><a class="nav-item " href="index.html#overview"><i
+                    data-lucide="house"></i>
+                <div><strong>System Overview</strong><small>系統總覽</small></div>
+            </a><a class="nav-item " href="index.html#devices"><i data-lucide="monitor"></i>
+                <div><strong>Device Monitor</strong><small>設備監控</small></div>
+            </a><a class="nav-item active" href="dashboard.html"><i data-lucide="chart-no-axes-column"></i>
+                <div><strong>Visualization Dashboard</strong><small>視覺化儀表板</small></div>
+            </a>
+            <div class="sidebar-decoration"></div>
+        </aside>
+        <main class="main-content">
+            <section id="dashboard">
+                <div class="section-title"><i data-lucide="chart-no-axes-column"></i>
+                    <div>
+                        <h2>Visualization Dashboard</h2>
+                        <p>視覺化儀表板</p>
+                    </div>
+                </div>
+                <div class="dashboard-description">
+                    <h3>Monitoring Criteria</h3>
+                    <p>判斷標準：磁碟及記憶體使用率超過 80%，或 CPU 系統負載 × 100 超過 100，判定為異常。</p>
+                    <p>目前為模擬資料，每 5 分鐘自動更新一次。</p>
+                    <p>系統狀態：<strong id="systemStatus">尚未更新</strong>　最後資料更新時間：<span id="updateTime">尚未更新</span></p>
+                </div>
+                <div class="statistics-grid">
+                    <article class="statistics-card">
+                        <div class="section-title"><i data-lucide="triangle-alert"></i>
+                            <div>
+                                <h2>Alert Statistics</h2>
+                                <p>各電腦異常統計</p>
+                            </div>
+                        </div>
+                        <div class="statistics-row"><span>node067</span><span id="alert-node067">--</span></div>
+                        <div class="statistics-row"><span>yin</span><span id="alert-yin">--</span></div>
+                        <div class="statistics-row"><span>yuuu</span><span id="alert-yuuu">--</span></div>
+                        <div class="statistics-row"><span>node651</span><span id="alert-node651">--</span></div>
+                        <div class="statistics-row"><span>han</span><span id="alert-han">--</span></div>
+                    </article>
+                    <article class="statistics-card">
+                        <div class="section-title"><i data-lucide="activity"></i>
+                            <div>
+                                <h2>Maximum Usage</h2>
+                                <p>最高使用率總覽</p>
+                            </div>
+                        </div>
+                        <p>磁碟及記憶體最高使用率</p>
+                        <div class="statistics-value" id="maxUsage">--</div>
+                        <p>發生位置：<span id="maxLocation">尚無資料</span></p>
+                    </article>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="dashboard-card">
+                        <div class="section-title"><i data-lucide="hard-drive"></i>
+                            <div>
+                                <h2>Disk Usage</h2>
+                                <p>磁碟使用率</p>
+                            </div>
+                        </div>
+                        <div class="chart-content"><canvas id="diskChart"></canvas></div>
+                    </article>
+                    <article class="dashboard-card">
+                        <div class="section-title"><i data-lucide="memory-stick"></i>
+                            <div>
+                                <h2>Memory Usage</h2>
+                                <p>記憶體使用率</p>
+                            </div>
+                        </div>
+                        <div class="chart-content"><canvas id="memoryChart"></canvas></div>
+                    </article>
+                    <article class="dashboard-card">
+                        <div class="section-title"><i data-lucide="cpu"></i>
+                            <div>
+                                <h2>CPU Load</h2>
+                                <p>CPU 系統負載 * 100</p>
+                            </div>
+                        </div>
+                        <div class="chart-content"><canvas id="cpuChart"></canvas></div>
+                    </article>
+                    <article class="dashboard-card">
+                        <div class="section-title"><i data-lucide="chart-no-axes-column"></i>
+                            <div>
+                                <h2>Devices Comparison</h2>
+                                <p>不同電腦監控數據比較</p>
+                            </div>
+                        </div>
+                        <div class="chart-content"><canvas id="compareChart"></canvas></div>
+                    </article>
+                </div>
+                <article class="statistics-card alert-panel">
+                    <div class="section-title"><i data-lucide="bell-ring"></i>
+                        <div>
+                            <h2>Alert History</h2>
+                            <p>異常警告紀錄</p>
+                        </div>
+                    </div><button id="clearAlerts">清除紀錄</button>
+                    <ul id="alertList">
+                        <li>目前沒有異常紀錄</li>
+                    </ul>
+                </article>
+            </section>
+        </main>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9"></script>
+    <script src="data_validator.js"></script>
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
