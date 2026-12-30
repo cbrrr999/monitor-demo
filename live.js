@@ -19,6 +19,8 @@ window.fetch = async (url, opt) => {
     return r;
   } catch {
     banner(false);
-    return realFetch('data.json', opt);
+    const d = await (await realFetch('data.json', opt)).json();
+    d.devices.forEach(x => Object.assign(x, { status: 'UNREACHABLE', load100: null, mem: null, disk: null }));
+    return new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } });
   }
 };
